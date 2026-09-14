@@ -18,7 +18,7 @@ O projeto passou por três grandes fases de maturidade e engenharia de software:
 
 | Versão Anterior (AnimeBot) | Versão Atual (Henshin.AI) |
 | :---: | :---: |
-| ![Versão Anterior](./screenshots/henshin.ai-versão-antiga.gif) | ![Versão Atual](./screenshots/henshin.ai-new.gif) |
+| ![Versão Anterior](/public/screenshots/henshin.ai-versão-antiga.gif) | ![Versão Atual](/public/screenshots/henshin.ai-new.gif) |
 | **Foco:** Automação via n8n e interface básica. | **Foco:** Fullstack em Next.js 15, Gemini 2.5 e Resiliência. |
 | **Visual:** Cores sólidas e layout simples. | **Visual:** Glassmorphism, Bordas Neon e Tipografia Dinâmica. |
 
