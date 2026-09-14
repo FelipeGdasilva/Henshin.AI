@@ -80,6 +80,8 @@ henshin.ai/
 └── README.md
 ---
 
+```
+
 ## 👨‍💻 Como Executar o Projeto
 
 1. **Clone o repositório:**
@@ -107,7 +109,10 @@ henshin.ai/
    ```
 
 5. **Acesse a aplicação:**
- Abra http://localhost:3000 no seu navegador.
-
+   
+   Abra no seu navegador
+ ```bash
+http://localhost:3000
+```
  👨‍💻 Autor
  Desenvolvido por Felipe — Desenvolvedor Fullstack, praticante de boxe, cosplayer e entusiasta de animes e jogos.
