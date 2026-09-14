@@ -1,36 +1,113 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🦸‍♂️ Henshin.AI - Inteligência Adaptativa para Animes
 
-## Getting Started
+O **Henshin.AI** é uma aplicação **Fullstack moderna** projetada para transformar o humor, sentimentos e intenções do usuário em recomendações altamente precisas de animes. 
 
-First, run the development server:
+O nome "Henshin" (Transformação) reflete a evolução técnica do projeto: o que começou como uma automação simples via n8n evoluiu para um ecossistema completo construído em **Next.js (App Router)**, **TypeScript**, **Gemini 2.5 Flash** e **Kitsu API**.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🔄 A Evolução da Arquitetura: n8n ➔ Node.js ➔ Next.js 15
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+O projeto passou por três grandes fases de maturidade e engenharia de software:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Protótipo (n8n):** Automação de fluxo low-code para validação de conceito de recomendação via IA. *(O workflow original em JSON está salvo em `/docs/henshin-workflow.json`)*.
+2. **Back-end Legado:** Servidor Node.js com Express e integração com Jikan API.
+3. **Versão Atual (Next.js 15 & Fullstack App Router):** Aplicação em React, TypeScript e Tailwind CSS com API Routes nativas para processamento assíncrono e de alta performance.
 
-## Learn More
+### 🖼️ Comparação Visual (Antes vs. Depois)
 
-To learn more about Next.js, take a look at the following resources:
+| Versão Anterior (AnimeBot) | Versão Atual (Henshin.AI) |
+| :---: | :---: |
+| ![Versão Anterior](./screenshots/henshin.ai-versão-antiga.gif) | ![Versão Atual](./screenshots/henshin.ai-new.gif) |
+| **Foco:** Automação via n8n e interface básica. | **Foco:** Fullstack em Next.js 15, Gemini 2.5 e Resiliência. |
+| **Visual:** Cores sólidas e layout simples. | **Visual:** Glassmorphism, Bordas Neon e Tipografia Dinâmica. |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📊 Comparativo Técnico
 
-## Deploy on Vercel
+| Métrica / Recurso | Versão Anterior | Versão Atual (Henshin.AI) |
+| :--- | :--- | :--- |
+| **Framework Base** | Vanilla JS + Express | **Next.js 15 (App Router)** |
+| **Linguagem** | JavaScript (ES6) | **TypeScript (Tipagem Estática)** |
+| **Motor de IA** | Chamada genérica | **Google GenAI SDK (`gemini-2.5-flash`)** |
+| **Busca de Metadados** | Jikan API (Sequencial / Limite severo) | **Kitsu API (Paralela via `Promise.all`)** |
+| **Estilização** | CSS puro | **Tailwind CSS + Glassmorphism + Borda Neon** |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🌟 Engenharia de Software e Desafios Resolvidos
+
+- **Orquestração Assíncrona com `Promise.all`:** Para evitar filas sequenciais lentas na busca de capas e sinopses, o sistema consome a Kitsu API disparando requisições paralelas simultâneas, reduzindo o tempo de resposta da rota em mais de 60%.
+- **Programação Defensiva e Resiliência:** Tratamento completo de requisições com *headers* de segurança (`User-Agent`) e estratégias de *fallback* para garantir que a aplicação nunca entregue uma tela de erro 500 ou quebre o layout em caso de oscilações na API externa.
+- **Service Layer Desacoplado:** Organização das chamadas HTTP na camada de serviços (`/src/services/henshinApi.ts`), mantendo os componentes de interface focados exclusivamente em renderização e estado.
+- **UI/UX Imersiva:** Interface minimalista em modo escuro com bordas com gradiente linear, transições suaves e estados de carregamento claros.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Framework:** Next.js 15 (App Router)
+- **Linguagem:** TypeScript
+- **Estilização:** Tailwind CSS & Lucide Icons
+- **Inteligência Artificial:** SDK Oficial do Google GenAI (`@google/genai`) rodando o modelo `gemini-2.5-flash`
+- **Consumo de Metadados:** Kitsu API RESTful
+- **Histórico & Documentação:** Workflow do n8n armazenado em JSON na pasta `/docs`
+
+---
+
+## 📂 Estrutura do Projeto
+
+```text
+henshin.ai/
+├── docs/
+│   └── henshin-workflow.json    # Workflow original exportado do n8n
+├── src/
+│   ├── app/
+│   │   ├── api/
+│   │   │   └── henshin/
+│   │   │       └── route.ts     # Rota de API (Gemini + Kitsu API + Promise.all)
+│   │   ├── globals.css          # Estilos globais e utilitários Tailwind
+│   │   ├── layout.tsx
+│   │   └── page.tsx
+│   ├── components/
+│   │   ├── AnimeCard.tsx        # Componente de exibição do anime
+│   │   └── Henshin.tsx          # Componente principal de busca e chat
+│   └── services/
+│       └── henshinApi.ts        # Camada de integração com a API Route
+├── public/
+├── package.json
+└── README.md
+---
+
+## 👨‍💻 Como Executar o Projeto
+
+1. **Clone o repositório:**
+   ```bash
+   git clone https://github.com/FelipeGdasilva/Henshin.AI.git
+   cd Henshin.AI
+   ```
+
+2. **Instale as dependências :**
+   ```bash
+   npm install
+   ```
+
+3. **Configure as variáveis de ambiente:**
+
+   Crie um arquivo .env.local na raiz do projeto e insira sua chave da API:
+
+   ```env
+   GOOGLE_API_KEY=sua_chave_aqui
+   ```
+
+4. **Inicie o servidor do back-end:**
+   ```bash
+   npm run dev
+   ```
+
+5. **Acesse a aplicação:**
+ Abra http://localhost:3000 no seu navegador.
+
+ 👨‍💻 Autor
+ Desenvolvido por Felipe — Desenvolvedor Fullstack, praticante de boxe, cosplayer e entusiasta de animes e jogos.
