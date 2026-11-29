@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { buscarRecomendacoes } from "../services/henshinApi";
-import {AnimeCard} from "../components/AnimeCrad";
+import { AnimeCard } from "../components/AnimeCrad";
 
 export default function Henshin() {
   const [chatInput, setChatInput] = useState("");
@@ -34,8 +34,10 @@ export default function Henshin() {
         Sua assistente pessoal para encontrar o anime perfeito
       </p>
 
-      
-      <form onSubmit={handleSubmit} className="w-full max-w-lg flex flex-col items-center">
+      <form
+        onSubmit={handleSubmit}
+        className="w-full max-w-lg flex flex-col items-center"
+      >
         <div className="w-full max-w-lg p-px rounded-lg bg-linear-to-r from-[#0c7ae7] to-[#d11ef5]">
           <textarea
             value={chatInput}
@@ -54,14 +56,12 @@ export default function Henshin() {
         </button>
       </form>
 
-    
       {loading && (
         <p className="mt-8 text-slate-300 animate-pulse font-medium">
-          analisando suas emoções e buscando os melhores animes... 
+          analisando suas emoções e buscando os melhores animes...
         </p>
       )}
 
-      
       {!loading && animes.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10 w-full max-w-5xl">
           {animes.map((anime: any, index: number) => (

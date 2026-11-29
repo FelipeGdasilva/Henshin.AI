@@ -10,10 +10,7 @@
       },
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.1,
-      "position": [
-        -32,
-        0
-      ],
+      "position": [-32, 0],
       "id": "9c99f86b-33b2-4071-8e5c-9a5de496b504",
       "name": "Webhook",
       "webhookId": "91cdd808-7516-48ff-aa56-ef52267a5050"
@@ -35,10 +32,7 @@
       },
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.5,
-      "position": [
-        592,
-        0
-      ],
+      "position": [592, 0],
       "id": "303ee55e-e39d-448d-b54b-4b87157ca962",
       "name": "Respond to Webhook"
     },
@@ -50,10 +44,7 @@
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
-      "position": [
-        288,
-        0
-      ],
+      "position": [288, 0],
       "id": "d852a6f9-cf91-4e18-b22e-de8a2baec521",
       "name": "AI Agent"
     },
@@ -63,10 +54,7 @@
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1,
-      "position": [
-        160,
-        160
-      ],
+      "position": [160, 160],
       "id": "72ac350b-a645-47a2-b538-087c8e2c21e7",
       "name": "Google Gemini Chat Model",
       "credentials": {
@@ -93,10 +81,7 @@
       },
       "type": "n8n-nodes-base.httpRequestTool",
       "typeVersion": 4.4,
-      "position": [
-        544,
-        192
-      ],
+      "position": [544, 192],
       "id": "4e4b5d68-75c4-4824-ac86-1b792160d2f0",
       "name": "buscar_anime"
     }

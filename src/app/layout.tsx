@@ -1,10 +1,9 @@
-import { Roboto_Condensed } from 'next/font/google';
-import './globals.css';
-
+import { Roboto_Condensed } from "next/font/google";
+import "./globals.css";
 
 const robotoCondensed = Roboto_Condensed({
-  subsets: ['latin'],
-  weight: ['400', '600', '700'], 
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
 });
 
 export default function RootLayout({
@@ -14,9 +13,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt-BR">
-      <body className={robotoCondensed.className}>
-        {children}
-      </body>
+      <body className={robotoCondensed.className}>{children}</body>
     </html>
   );
 }
