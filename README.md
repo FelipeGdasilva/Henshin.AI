@@ -1,5 +1,6 @@
 # 🦸‍♂️ Henshin.AI - Inteligência Adaptativa para Animes
 
+
 O **Henshin.AI** é uma aplicação **Fullstack moderna** projetada para transformar o humor, sentimentos e intenções do usuário em recomendações altamente precisas de animes.
 
 O nome "Henshin" (Transformação) reflete a evolução técnica do projeto: o que começou como uma automação simples via n8n evoluiu para um ecossistema completo construído em **Next.js (App Router)**, **TypeScript**, **Gemini 2.5 Flash** e **Kitsu API**.
