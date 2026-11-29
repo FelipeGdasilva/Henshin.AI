@@ -60,18 +60,16 @@ async function buscarMetadadosKitsu(nome: string) {
 }
 
 export async function POST(request: Request) {
-  
-
   try {
     const { chatInput } = await request.json();
 
     const resultadoIA = await analisarIntencaoEAlvos(chatInput);
     const nomes = resultadoIA.animes;
-    
+
     const promessas = nomes.map((nome: string) => buscarMetadadosKitsu(nome));
     const brutosPar = await Promise.all(promessas);
     const resultadosPar = brutosPar.filter(Boolean);
-  
+
     return NextResponse.json({ animes: resultadosPar });
   } catch (error) {
     console.error("Erro no motor:", error);
